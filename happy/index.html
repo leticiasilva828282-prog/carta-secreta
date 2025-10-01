@@ -1,0 +1,75 @@
+<!DOCTYPE html> 
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta</title>
+  <link rel="stylesheet" href="css/style.css"
+  
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Qual é a senha?</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 01 outubro 2026 </h3>
+    <h4>💌 Mi Querido </h4>
+    <p>
+      Quero que saiba o quanto sou feliz por ter você na minha vida. Desde que você chegou, tudo mudou.
+Você me faz sentir de uma forma que nunca me senti antes.Hoje é aquele dia especial em que o mundo parou pra comemorar a pessoa 
+incrível que você é!
+    </p>
+    <p>
+      Obrigada por estar sempre presente, por me dar seu
+tempo, seu amor e sua compreensão.Que a sua vida seja sempre recheada de momentos doces, tipo brigadeiro de festa, e que as dificuldades sejam leves,Que você continue espalhando sorrisos e conquistando corações por onde passa.
+    </p>
+    <p>
+     Desejo que neste novo ciclo você tenha muitos motivos para rir até a barriga doer, abraços tão apertados que até estalam as costas (mas de amor, viu? 💖), e sonhos que pareçam impossíveis, mas que você vai realizar só pra mostrar que pode.
+
+E, por favor, não esqueça: aniversário sem bolo não é aniversário. Então trate de comer duas fatias (ou três, ninguém vai julgar 😂). Aproveite cada momento, dance até cansar, cante desafinado sem vergonha e celebre do jeitinho que você merece.
+que papai do cú te abençoe sempre,e te dê muitos e muitos anos de vida,sauúde,paz e muitas felicidades...Que Maria santissima lhe cubra com o seu mandto sagrado de amor e você consiga ser uma pessoa muito feliz e abençoada na vida,saiba que independente de qualquer coisa estou torcendo por você
+    </p>
+    <p>
+      Te amo,e se cuida. ♡
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '3105';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
